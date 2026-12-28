@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حفظ الملفات - محافظة الأنبار | قائممقامية قضاء الفلوجة</title>
+  
+  <!-- خط تجوال / القاهرة العربي الأنيق -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            anbarBlue: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              800: '#0c4a6e',
+            },
+            anbarGold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Tajawal', system-ui, sans-serif;
+      background-color: #f8fafc;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+          <!-- شعار الدائرة قابل للنقر للتغيير (في وضع المسؤول فقط) والدخول السري (4 نقرات) -->
+          <div id="logo-trigger" title="شعار قائممقامية قضاء الفلوجة" class="relative group flex-shrink-0 select-none">
+            <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl bg-white border-2 border-anbarGold-400/80 p-1 overflow-hidden shadow-md flex items-center justify-center">
+              <img
+                id="app-logo"
+                src="1000130562_3.jpg"
+                alt="شعار قائممقامية قضاء الفلوجة"
+                class="w-full h-full object-contain rounded-xl"
+                onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2250%22 cy=%2246%22 r=%2234%22 fill=%22none%22 stroke=%22%23b91c1c%22 stroke-width=%224%22/%3E%3Ccircle cx=%2250%22 cy=%2246%22 r=%2228%22 fill=%22none%22 stroke=%22%23111827%22 stroke-width=%223.5%22/%3E%3Cpath d=%22M38 48 L48 28 L64 42 L58 62 L44 62 Z%22 fill=%22%2315803d%22/%3E%3Ctext x=%2250%22 y=%2286%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2210%22 font-weight=%22bold%22 fill=%22%23111827%22%3Eالأنبار%3C/text%3E%3C/svg%3E';"
+              />
+            </div>
+            <span id="logo-edit-badge" class="hidden absolute -bottom-1 -left-1 bg-anbarBlue-700 text-white text-[9px] px-1.5 py-0.5 rounded-md opacity-0 group-hover:opacity-100 transition shadow">تغيير</span>
+            <input id="logo-input" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <!-- العناوين (4 نقرات متتالية لفتح نافذة الرمز السري) -->
+          <div class="min-w-0 select-none">
+            <h1 id="site-title-trigger" class="text-lg sm:text-2xl font-extrabold text-anbarBlue-800 leading-tight truncate cursor-default">
+              حفظ الملفات
+            </h1>
+            <p class="text-xs sm:text-sm font-medium text-slate-600 truncate">
+              محافظة الأنبار - قائممقامية قضاء الفلوجة
+            </p>
+          </div>
+        </div>
+
+        <!-- الزاوية اليسرى (RTL): مؤشر الحالة + أدوات المسؤول (مخفية عن الزائر) -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <!-- مؤشر حالة الحفظ -->
+          <div class="hidden sm:flex items-center gap-2 bg-anbarBlue-50 border border-anbarBlue-200 rounded-xl px-3 py-1.5 text-xs">
+            <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-anbarBlue-500"></span>
+            <span id="status-text" class="font-bold text-anbarBlue-800">محلي (تلقائي)</span>
+            <span class="text-anbarBlue-200">|</span>
+            <span class="text-slate-600">الإجمالي: <strong id="total-count" class="text-anbarBlue-800">0</strong></span>
+          </div>
+
+          <!-- أزرار وضع المسؤول (تظهر فقط بعد إدخال الرمز السري الصحيح) -->
+          <div id="admin-header-controls" class="hidden items-center gap-1.5 sm:gap-2">
+            <!-- زر إعدادات المزامنة السحابية -->
+            <button
+              type="button"
+              id="open-cloud-settings-btn"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-white hover:bg-anbarGold-50 text-anbarBlue-800 border border-slate-200 hover:border-anbarGold-400 px-2.5 sm:px-3 py-2 text-xs font-bold shadow-sm transition cursor-pointer"
+              title="إعدادات المزامنة السحابية عبر Firebase"
+            >
+              <svg class="w-4 h-4 text-anbarGold-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+              <span class="hidden lg:inline">إعدادات السحابة</span>
+            </button>
+
+            <!-- زر تغيير الرمز السري -->
+            <button
+              type="button"
+              id="open-change-pin-btn"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-anbarGold-50 hover:bg-anbarGold-100 text-anbarGold-700 border border-anbarGold-200 px-2.5 sm:px-3 py-2 text-xs font-bold shadow-sm transition cursor-pointer"
+              title="تغيير الرمز السري للمسؤول"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span class="hidden md:inline">تغيير الرمز السري</span>
+            </button>
+
+            <!-- زر الخروج من وضع المسؤول -->
+            <button
+              type="button"
+              id="logout-admin-btn"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-2.5 sm:px-3 py-2 text-xs font-bold shadow-sm transition cursor-pointer"
+              title="خروج من وضع المسؤول"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span class="hidden sm:inline">خروج من وضع المسؤول</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط الحالة المصغّر للجوال -->
+      <div class="sm:hidden mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-1.5">
+          <span id="status-dot-mobile" class="w-2 h-2 rounded-full bg-anbarBlue-500"></span>
+          <span id="status-text-mobile" class="font-bold text-anbarBlue-800">محلي (تلقائي)</span>
+        </div>
+        <span class="text-slate-600">إجمالي الملفات: <strong id="total-count-mobile" class="text-anbarBlue-800">0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+
+    <!-- بطاقة نموذج إضافة ملف جديد (تظهر فقط في وضع المسؤول) -->
+    <section id="upload-section" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-l from-anbarBlue-700 to-anbarBlue-800 px-5 py-3 flex items-center justify-between">
+        <h2 class="text-white font-bold text-sm sm:text-base flex items-center gap-2">
+          <svg class="w-5 h-5 text-anbarGold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          إضافة وحفظ ملف جديد
+        </h2>
+        <span id="form-mode-badge" class="text-[11px] font-bold bg-white/15 text-anbarGold-100 px-2.5 py-0.5 rounded-full">
+          حفظ فوري على الجهاز
+        </span>
+      </div>
+
+      <form id="upload-form" class="p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <!-- القائمة المنسدلة لاختيار القسم -->
+        <div class="md:col-span-3">
+          <label for="file-category" class="block text-xs font-bold text-slate-700 mb-1.5">
+            نوع / قسم الملف <span class="text-red-500">*</span>
+          </label>
+          <select
+            id="file-category"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-anbarBlue-500 focus:ring-2 focus:ring-anbarBlue-100 px-3 py-2.5 text-sm font-bold text-slate-800 outline-none transition"
+          >
+            <option value="ملف وورد">ملف وورد (Word)</option>
+            <option value="ملف اكسل">ملف اكسل (Excel)</option>
+            <option value="صورة">صورة (Image)</option>
+          </select>
+        </div>
+
+        <!-- اختيار الملف من الجهاز -->
+        <div class="md:col-span-4">
+          <label for="file-input" class="block text-xs font-bold text-slate-700 mb-1.5">
+            اختر الملف <span id="accept-hint" class="text-[11px] font-normal text-anbarBlue-600">(.doc, .docx)</span> <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="file"
+            id="file-input"
+            required
+            accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 file:ml-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-anbarBlue-100 file:text-anbarBlue-800 hover:file:bg-anbarBlue-200 text-xs text-slate-600 cursor-pointer transition"
+          />
+        </div>
+
+        <!-- اسم الملف (اختياري) -->
+        <div class="md:col-span-3">
+          <label for="file-title" class="block text-xs font-bold text-slate-700 mb-1.5">
+            اسم الملف <span class="text-[11px] font-normal text-slate-400">(اختياري)</span>
+          </label>
+          <input
+            type="text"
+            id="file-title"
+            placeholder="يُؤخذ اسم الملف الأصلي إذا تُرك فارغاً"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-anbarBlue-500 focus:ring-2 focus:ring-anbarBlue-100 px-3 py-2.5 text-sm text-slate-800 outline-none transition"
+          />
+        </div>
+
+        <!-- زر الحفظ -->
+        <div class="md:col-span-2">
+          <button
+            type="submit"
+            id="save-btn"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-anbarBlue-600 hover:bg-anbarBlue-700 active:scale-[0.98] text-white font-bold text-sm px-4 py-2.5 shadow-sm transition cursor-pointer disabled:opacity-60"
+          >
+            <svg class="w-4 h-4 text-anbarGold-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="save-btn-text">حفظ الملف</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- شريط التصفية والبحث -->
+    <section class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+      <!-- أزرار التصفية السريعة -->
+      <div class="flex flex-wrap items-center gap-2" id="filter-bar">
+        <button type="button" data-filter="الكل" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-anbarBlue-700 text-white shadow-sm transition cursor-pointer">
+          الكل <span id="tab-count-all" class="opacity-85 mr-0.5">(0)</span>
+        </button>
+        <button type="button" data-filter="ملف وورد" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          وورد <span id="tab-count-word" class="opacity-75 mr-0.5">(0)</span>
+        </button>
+        <button type="button" data-filter="ملف اكسل" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          اكسل <span id="tab-count-excel" class="opacity-75 mr-0.5">(0)</span>
+        </button>
+        <button type="button" data-filter="صورة" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          صور <span id="tab-count-image" class="opacity-75 mr-0.5">(0)</span>
+        </button>
+      </div>
+
+      <!-- مربع البحث المباشر -->
+      <div class="relative w-full sm:w-72">
+        <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="ابحث باسم الملف..."
+          class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-anbarBlue-500 focus:ring-2 focus:ring-anbarBlue-100 pr-9 pl-3 py-2 text-sm text-slate-800 outline-none transition"
+        />
+      </div>
+    </section>
+
+    <!-- الأقسام الثلاثة للملفات -->
+    <div class="space-y-6">
+
+      <!-- قسم ملفات وورد -->
+      <section id="section-word" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold text-base">W</span>
+            <div>
+              <h3 class="font-bold text-slate-800 text-base">ملفات وورد</h3>
+              <p class="text-[11px] text-slate-500">المستندات والكتب الرسمية (.doc, .docx)</p>
+            </div>
+          </div>
+          <span id="badge-word" class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100">0 ملف</span>
+        </div>
+        <div id="grid-word" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- قسم ملفات اكسل -->
+      <section id="section-excel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-base">X</span>
+            <div>
+              <h3 class="font-bold text-slate-800 text-base">ملفات اكسل</h3>
+              <p class="text-[11px] text-slate-500">الجداول والبيانات الإحصائية (.xls, .xlsx, .csv)</p>
+            </div>
+          </div>
+          <span id="badge-excel" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-100">0 ملف</span>
+        </div>
+        <div id="grid-excel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- قسم الصور -->
+      <section id="section-image" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-anbarGold-100 text-anbarGold-700 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="font-bold text-slate-800 text-base">الصور</h3>
+              <p class="text-[11px] text-slate-500">المرفقات المصورة والوثائق الممسوحة ضوئياً</p>
+            </div>
+          </div>
+          <span id="badge-image" class="px-3 py-1 rounded-full bg-anbarGold-50 text-anbarGold-700 text-xs font-bold border border-anbarGold-100">0 صورة</span>
+        </div>
+        <div id="grid-image" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© محافظة الأنبار - قائممقامية قضاء الفلوجة | نظام حفظ الملفات</span>
+      <span id="footer-mode-text">يعمل بوضع الحفظ المحلي السريع (IndexedDB)</span>
+    </div>
+  </footer>
+
+  <!-- نافذة معاينة الصورة -->
+  <div id="image-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl fade-in">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200 bg-anbarBlue-50">
+        <h4 id="modal-image-title" class="font-bold text-anbarBlue-800 text-sm sm:text-base truncate">معاينة الصورة</h4>
+        <button type="button" id="close-image-modal" class="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 bg-slate-100 flex items-center justify-center max-h-[65vh] overflow-auto">
+        <img id="modal-image-src" src="" alt="معاينة" class="max-h-[60vh] w-auto rounded-lg shadow-sm" />
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 flex items-center justify-between gap-2 bg-white">
+        <span id="modal-image-meta" class="text-xs text-slate-500 truncate"></span>
+        <a id="modal-download-btn" href="#" download class="inline-flex items-center gap-1.5 rounded-xl bg-anbarBlue-600 hover:bg-anbarBlue-700 text-white text-xs font-bold px-4 py-2 transition">
+          تحميل الصورة
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إدخال الرمز السري للدخول إلى وضع المسؤول (مخفية افتراضياً) -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl fade-in">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-gradient-to-l from-anbarBlue-700 to-anbarBlue-800 text-white">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-anbarGold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <h4 class="font-bold text-sm sm:text-base">دخول المسؤول</h4>
+        </div>
+        <button type="button" id="close-pin-modal" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="pin-form" class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          أدخل الرمز السري (PIN) لتفعيل وضع المسؤول وإظهار لوحة نشر الملفات وأدوات الإدارة.
+        </p>
+        <div>
+          <label for="pin-input" class="block text-xs font-bold text-slate-700 mb-1.5">الرمز السري</label>
+          <input
+            type="password"
+            id="pin-input"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="••••"
+            class="w-full text-center tracking-[0.5em] text-lg font-extrabold rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-anbarBlue-500 focus:ring-2 focus:ring-anbarBlue-100 px-3 py-2.5 outline-none transition"
+          />
+        </div>
+        <div id="pin-error-msg" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5 text-center"></div>
+        <button type="submit" class="w-full rounded-xl bg-anbarBlue-600 hover:bg-anbarBlue-700 text-white font-bold text-sm py-2.5 shadow-sm transition cursor-pointer">
+          تأكيد الدخول
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تغيير الرمز السري للمسؤول -->
+  <div id="change-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl fade-in">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-gradient-to-l from-anbarGold-600 to-anbarGold-700 text-white">
+        <h4 class="font-bold text-sm sm:text-base">تغيير الرمز السري للمسؤول</h4>
+        <button type="button" id="close-change-pin-modal" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="change-pin-form" class="p-5 space-y-3.5">
+        <div>
+          <label for="current-pin-input" class="block text-xs font-bold text-slate-700 mb-1">الرمز السري الحالي</label>
+          <input type="password" id="current-pin-input" inputmode="numeric" required class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-anbarGold-500 px-3 py-2 text-sm font-bold text-center tracking-widest outline-none" />
+        </div>
+        <div>
+          <label for="new-pin-input" class="block text-xs font-bold text-slate-700 mb-1">الرمز السري الجديد (4 أرقام أو أكثر)</label>
+          <input type="password" id="new-pin-input" inputmode="numeric" required minlength="4" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-anbarGold-500 px-3 py-2 text-sm font-bold text-center tracking-widest outline-none" />
+        </div>
+        <div>
+          <label for="confirm-pin-input" class="block text-xs font-bold text-slate-700 mb-1">تأكيد الرمز السري الجديد</label>
+          <input type="password" id="confirm-pin-input" inputmode="numeric" required minlength="4" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-anbarGold-500 px-3 py-2 text-sm font-bold text-center tracking-widest outline-none" />
+        </div>
+        <div id="change-pin-msg" class="hidden text-xs font-bold rounded-xl p-2.5 text-center"></div>
+        <button type="submit" class="w-full rounded-xl bg-anbarGold-600 hover:bg-anbarGold-700 text-white font-bold text-sm py-2.5 shadow-sm transition cursor-pointer">
+          حفظ الرمز الجديد
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- منطق التطبيق الكامل (يعمل فوراً بدون أي تعليق) -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. الثوابت وإدارة الحالة
+      // =========================================================================
+      const DB_NAME = 'fallujah_file_archive_db';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'files';
+      const LOGO_STORAGE_KEY = 'fallujah_archive_custom_logo';
+      const FB_CONFIG_STORAGE_KEY = 'fallujah_archive_firebase_config';
+      const ADMIN_PIN_STORAGE_KEY = 'fallujah_archive_admin_pin';
+      const DEFAULT_ADMIN_PIN = '1234';
+      const MAX_CLOUD_BYTES = 700 * 1024; // 700 كيلوبايت للرفع المباشر ضمن Firestore
+
+      let idb = null;
+      let filesData = [];
+      let currentFilter = 'الكل';
+      let currentSearch = '';
+      let isCloudMode = false;
+      let isAdminMode = false;
+      let firestoreCtx = null; // { db, collection, addDoc, deleteDoc, doc, onSnapshot, unsubscribe }
+
+      // عناصر DOM
+      const uploadSection = document.getElementById('upload-section');
+      const adminHeaderControls = document.getElementById('admin-header-controls');
+      const logoEditBadge = document.getElementById('logo-edit-badge');
+      const siteTitleTrigger = document.getElementById('site-title-trigger');
+      const logoutAdminBtn = document.getElementById('logout-admin-btn');
+
+      const pinModal = document.getElementById('pin-modal');
+      const closePinModalBtn = document.getElementById('close-pin-modal');
+      const pinForm = document.getElementById('pin-form');
+      const pinInput = document.getElementById('pin-input');
+      const pinErrorMsg = document.getElementById('pin-error-msg');
+
+      const openChangePinBtn = document.getElementById('open-change-pin-btn');
+      const changePinModal = document.getElementById('change-pin-modal');
+      const closeChangePinModalBtn = document.getElementById('close-change-pin-modal');
+      const changePinForm = document.getElementById('change-pin-form');
+      const currentPinInput = document.getElementById('current-pin-input');
+      const newPinInput = document.getElementById('new-pin-input');
+      const confirmPinInput = document.getElementById('confirm-pin-input');
+      const changePinMsg = document.getElementById('change-pin-msg');
+
+      const uploadForm = document.getElementById('upload-form');
+      const fileCategory = document.getElementById('file-category');
+      const fileInput = document.getElementById('file-input');
+      const fileTitle = document.getElementById('file-title');
+      const acceptHint = document.getElementById('accept-hint');
+      const saveBtn = document.getElementById('save-btn');
+      const saveBtnText = document.getElementById('save-btn-text');
+      const searchInput = document.getElementById('search-input');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+
+      const sectionWord = document.getElementById('section-word');
+      const sectionExcel = document.getElementById('section-excel');
+      const sectionImage = document.getElementById('section-image');
+      const gridWord = document.getElementById('grid-word');
+      const gridExcel = document.getElementById('grid-excel');
+      const gridImage = document.getElementById('grid-image');
+
+      const imageModal = document.getElementById('image-modal');
+      const modalImageTitle = document.getElementById('modal-image-title');
+      const modalImageSrc = document.getElementById('modal-image-src');
+      const modalImageMeta = document.getElementById('modal-image-meta');
+      const modalDownloadBtn = document.getElementById('modal-download-btn');
+      const closeImageModalBtn = document.getElementById('close-image-modal');
+
+      const cloudModal = document.getElementById('cloud-modal');
+      const openCloudBtn = document.getElementById('open-cloud-settings-btn');
+      const closeCloudBtn = document.getElementById('close-cloud-modal');
+      const fbConfigInput = document.getElementById('firebase-config-input');
+      const saveCloudBtn = document.getElementById('save-cloud-btn');
+      const disableCloudBtn = document.getElementById('disable-cloud-btn');
+      const cloudModalMsg = document.getElementById('cloud-modal-msg');
+
+      // =========================================================================
+      // 3. إدارة الصلاحيات (وضع الزائر / وضع المسؤول السري بالرمز PIN)
+      // =========================================================================
+      function getAdminPin() {
+        try {
+          return localStorage.getItem(ADMIN_PIN_STORAGE_KEY) || DEFAULT_ADMIN_PIN;
+        } catch (e) {
+          return DEFAULT_ADMIN_PIN;
+        }
+      }
+
+      function applyAdminUI() {
+        uploadSection.classList.toggle('hidden', !isAdminMode);
+        adminHeaderControls.classList.toggle('hidden', !isAdminMode);
+        adminHeaderControls.classList.toggle('flex', isAdminMode);
+        logoEditBadge.classList.toggle('hidden', !isAdminMode);
+        logoTrigger.classList.toggle('cursor-pointer', isAdminMode);
+        logoTrigger.title = isAdminMode
+          ? 'اضغط لتغيير الشعار وحفظه في المتصفح'
+          : 'شعار قائممقامية قضاء الفلوجة';
+        render();
+      }
+
+      function openPinModal() {
+        pinInput.value = '';
+        pinErrorMsg.classList.add('hidden');
+        pinModal.classList.remove('hidden');
+        pinModal.classList.add('flex');
+        setTimeout(() => pinInput.focus(), 60);
+      }
+
+      function closePinModal() {
+        pinModal.classList.add('hidden');
+        pinModal.classList.remove('flex');
+      }
+
+      // آلية الدخول السري: 4 نقرات متتالية على عنوان "حفظ الملفات" أو على الشعار
+      let secretTapCount = 0;
+      let secretTapTimer = null;
+      function handleSecretTap() {
+        if (isAdminMode) return;
+        secretTapCount += 1;
+        clearTimeout(secretTapTimer);
+        if (secretTapCount >= 4) {
+          secretTapCount = 0;
+          openPinModal();
+        } else {
+          secretTapTimer = setTimeout(() => {
+            secretTapCount = 0;
+          }, 1200);
+        }
+      }
+
+      siteTitleTrigger.addEventListener('click', handleSecretTap);
+      closePinModalBtn.addEventListener('click', closePinModal);
+      pinModal.addEventListener('click', (e) => {
+        if (e.target === pinModal) closePinModal();
+      });
+
+      pinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = pinInput.value.trim();
+        if (entered === getAdminPin()) {
+          isAdminMode = true;
+          closePinModal();
+          applyAdminUI();
+          showToast('تم تفعيل وضع المسؤول بنجاح.');
+        } else {
+          pinErrorMsg.textContent = 'الرمز السري غير صحيح. يرجى المحاولة مرة أخرى.';
+          pinErrorMsg.classList.remove('hidden');
+          pinInput.value = '';
+          pinInput.focus();
+        }
+      });
+
+      logoutAdminBtn.addEventListener('click', () => {
+        isAdminMode = false;
+        applyAdminUI();
+        showToast('تم الخروج من وضع المسؤول والعودة إلى وضع الزائر.', 'info');
+      });
+
+      // نافذة تغيير الرمز السري
+      openChangePinBtn.addEventListener('click', () => {
+        changePinForm.reset();
+        changePinMsg.className = 'hidden';
+        changePinModal.classList.remove('hidden');
+        changePinModal.classList.add('flex');
+      });
+
+      closeChangePinModalBtn.addEventListener('click', () => {
+        changePinModal.classList.add('hidden');
+        changePinModal.classList.remove('flex');
+      });
+
+      changePinModal.addEventListener('click', (e) => {
+        if (e.target === changePinModal) {
+          changePinModal.classList.add('hidden');
+          changePinModal.classList.remove('flex');
+        }
+      });
+
+      changePinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cur = currentPinInput.value.trim();
+        const nw = newPinInput.value.trim();
+        const cfm = confirmPinInput.value.trim();
+
+        if (cur !== getAdminPin()) {
+          changePinMsg.textContent = 'الرمز السري الحالي غير صحيح.';
+          changePinMsg.className = 'text-xs font-bold rounded-xl p-2.5 text-center bg-red-50 text-red-700 border border-red-200';
+          return;
+        }
+        if (nw.length < 4) {
+          changePinMsg.textContent = 'يجب أن يكون الرمز الجديد 4 أرقام/حروف على الأقل.';
+          changePinMsg.className = 'text-xs font-bold rounded-xl p-2.5 text-center bg-red-50 text-red-700 border border-red-200';
+          return;
+        }
+        if (nw !== cfm) {
+          changePinMsg.textContent = 'الرمز الجديد وتأكيده غير متطابقين.';
+          changePinMsg.className = 'text-xs font-bold rounded-xl p-2.5 text-center bg-red-50 text-red-700 border border-red-200';
+          return;
+        }
+
+        try {
+          localStorage.setItem(ADMIN_PIN_STORAGE_KEY, nw);
+          changePinMsg.textContent = 'تم تغيير الرمز السري وحفظه بنجاح.';
+          changePinMsg.className = 'text-xs font-bold rounded-xl p-2.5 text-center bg-emerald-50 text-emerald-700 border border-emerald-200';
+          showToast('تم تحديث الرمز السري للمسؤول بنجاح.');
+          setTimeout(() => {
+            changePinModal.classList.add('hidden');
+            changePinModal.classList.remove('flex');
+          }, 900);
+        } catch (err) {
+          changePinMsg.textContent = 'تعذر حفظ الرمز في المتصفح.';
+          changePinMsg.className = 'text-xs font-bold rounded-xl p-2.5 text-center bg-red-50 text-red-700 border border-red-200';
+        }
+      });
+
+      // =========================================================================
+      // 3.1 إدارة الشعار (قابل للتغيير في وضع المسؤول، و4 نقرات لفتح دخول المسؤول)
+      // =========================================================================
+      const logoTrigger = document.getElementById('logo-trigger');
+      const logoInput = document.getElementById('logo-input');
+      const appLogo = document.getElementById('app-logo');
+
+      try {
+        const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+        if (savedLogo) appLogo.src = savedLogo;
+      } catch (e) {}
+
+      logoTrigger.addEventListener('click', () => {
+        if (isAdminMode) {
+          logoInput.click();
+        } else {
+          handleSecretTap();
+        }
+      });
+      logoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          appLogo.src = ev.target.result;
+          try {
+            localStorage.setItem(LOGO_STORAGE_KEY, ev.target.result);
+            showToast('تم حفظ الشعار الجديد في المتصفح بنجاح.');
+          } catch (err) {
+            showToast('تم عرض الشعار، لكن حجمه كبير للحفظ الدائم.', 'info');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // =========================================================================
+      // 4. تحديث صيغ الملفات المقبولة حسب القائمة المنسدلة
+      // =========================================================================
+      const acceptMap = {
+        'ملف وورد': {
+          accept: '.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          hint: '(.doc, .docx)',
+        },
+        'ملف اكسل': {
+          accept: '.xls,.xlsx,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv',
+          hint: '(.xls, .xlsx, .csv)',
+        },
+        'صورة': {
+          accept: 'image/*',
+          hint: '(JPG, PNG, GIF, WEBP)',
+        },
+      };
+
+      function syncFileAccept() {
+        const cfg = acceptMap[fileCategory.value] || acceptMap['ملف وورد'];
+        fileInput.setAttribute('accept', cfg.accept);
+        acceptHint.textContent = cfg.hint;
+        fileInput.value = '';
+      }
+      fileCategory.addEventListener('change', syncFileAccept);
+
+      // =========================================================================
+      // 5. التخزين المحلي السريع (IndexedDB) — يعمل فوراً بدون تعليق
+      // =========================================================================
+      function openLocalDB() {
+        return new Promise((resolve) => {
+          if (!('indexedDB' in window)) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (ev) => {
+              const db = ev.target.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = (ev) => resolve(ev.target.result);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+      function loadLocalFiles() {
+        return new Promise((resolve) => {
+          if (!idb) {
+            resolve([]);
+            return;
+          }
+          try {
+            const tx = idb.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).getAll();
+            req.onsuccess = () => {
+              const items = req.result || [];
+              items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              resolve(items);
+            };
+            req.onerror = () => resolve([]);
+          } catch (e) {
+            resolve([]);
+          }
+        });
+      }
+
+      function saveLocalFile(entry) {
+        return new Promise((resolve, reject) => {
+          if (!idb) {
+            reject(new Error('التخزين المحلي غير متاح'));
+            return;
+          }
+          const tx = idb.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(entry);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function deleteLocalFile(id) {
+        return new Promise((resolve, reject) => {
+          if (!idb) {
+            resolve();
+            return;
+          }
+          const tx = idb.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      // =========================================================================
+      // 6. الاتصال الاختياري بسحابة Firebase (لا يعطل الموقع أبداً إذا كان فارغاً)
+      // =========================================================================
+      async function connectToFirebase(config) {
+        try {
+          if (!config || !config.apiKey || !config.projectId) return false;
+
+          const [{ initializeApp, getApps }, { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot }] =
+            await Promise.all([
+              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+              import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js'),
+            ]);
+
+          const existing = getApps();
+          const app = existing.length ? existing[0] : initializeApp(config);
+          const db = getFirestore(app);
+          const colRef = collection(db, 'fallujah_archive_files');
+
+          if (firestoreCtx && typeof firestoreCtx.unsubscribe === 'function') {
+            firestoreCtx.unsubscribe();
+          }
+
+          const unsubscribe = onSnapshot(
+            colRef,
+            (snap) => {
+              const list = [];
+              snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+              list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              filesData = list;
+              render();
+            },
+            (err) => {
+              console.error('Firebase error:', err);
+              showToast('تعذر الاتصال بسحابة Firebase، تم العودة للوضع المحلي.', 'error');
+              switchToLocalMode();
+            }
+          );
+
+          firestoreCtx = { db, colRef, addDoc, deleteDoc, doc, unsubscribe };
+          updateStatusUI('cloud', 'سحابي (Firebase)');
+          return true;
+        } catch (err) {
+          console.error('Firebase init failed:', err);
+          return false;
+        }
+      }
+
+      async function switchToLocalMode() {
+        if (firestoreCtx && typeof firestoreCtx.unsubscribe === 'function') {
+          firestoreCtx.unsubscribe();
+        }
+        firestoreCtx = null;
+        updateStatusUI('local', 'محلي (تلقائي)');
+        filesData = await loadLocalFiles();
+        render();
+      }
+
+      // =========================================================================
+      // 7. عرض البطاقات والأقسام
+      // =========================================================================
+      function emptyState(label) {
+        return `
+          <div class="col-span-full py-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-300">
+            <p class="text-slate-500 text-sm font-bold">لا توجد ${label} محفوظة حالياً</p>
+            <p class="text-xs text-slate-400 mt-1">أضف ملفاً جديداً من النموذج في الأعلى ليظهر هنا</p>
+          </div>
+        `;
+      }
+
+      function buildCard(file) {
+        const title = escapeHtml(file.title);
+        const origName = escapeHtml(file.originalName);
+        const sizeStr = formatBytes(file.size);
+        const dateStr = escapeHtml(file.date);
+
+        let iconHtml = '';
+        let badgeCls = '';
+
+        if (file.category === 'ملف وورد') {
+          badgeCls = 'bg-blue-100 text-blue-800';
+          iconHtml = `<div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center font-extrabold text-lg flex-shrink-0">W</div>`;
+        } else if (file.category === 'ملف اكسل') {
+          badgeCls = 'bg-emerald-100 text-emerald-800';
+          iconHtml = `<div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center font-extrabold text-lg flex-shrink-0">X</div>`;
+        } else {
+          badgeCls = 'bg-anbarGold-100 text-anbarGold-700';
+          iconHtml = file.dataUrl
+            ? `<img src="${file.dataUrl}" alt="${title}" onclick="window._previewImage('${escapeHtml(file.id)}')" class="w-14 h-14 rounded-xl object-cover border border-slate-200 cursor-pointer hover:opacity-90 flex-shrink-0" />`
+            : `<div class="w-12 h-12 rounded-xl bg-anbarGold-50 border border-anbarGold-100 text-anbarGold-700 flex items-center justify-center text-xs font-bold flex-shrink-0">صورة</div>`;
+        }
+
+        const previewBtn =
+          file.category === 'صورة' && file.dataUrl
+            ? `<button type="button" onclick="window._previewImage('${escapeHtml(file.id)}')" class="flex-1 rounded-lg bg-anbarGold-50 hover:bg-anbarGold-100 text-anbarGold-700 border border-anbarGold-200 px-3 py-2 text-xs font-bold transition cursor-pointer">معاينة</button>`
+            : '';
+
+        const downloadBtn = file.dataUrl
+          ? `<a href="${file.dataUrl}" download="${origName}" class="flex-1 text-center rounded-lg bg-anbarBlue-50 hover:bg-anbarBlue-100 text-anbarBlue-800 border border-anbarBlue-200 px-3 py-2 text-xs font-bold transition">تحميل</a>`
+          : `<span class="flex-1 text-center rounded-lg bg-slate-100 text-slate-400 px-3 py-2 text-xs font-semibold">حجم كبير</span>`;
+
+        const deleteBtn = isAdminMode
+          ? `<button type="button" onclick="window._deleteFile('${escapeHtml(file.id)}')" class="rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-3 py-2 text-xs font-bold transition cursor-pointer">حذف</button>`
+          : '';
+
+        return `
+          <article class="fade-in flex flex-col justify-between bg-white border border-slate-200 rounded-xl p-4 hover:shadow-md hover:border-anbarBlue-200 transition">
+            <div class="flex items-start gap-3">
+              ${iconHtml}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${badgeCls}">${escapeHtml(file.category)}</span>
+                  <span class="text-[11px] text-slate-400">${sizeStr}</span>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm mt-1 truncate" title="${title}">${title}</h4>
+                <p class="text-[11px] text-slate-500 truncate mt-0.5" title="${origName}">${origName}</p>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
+              <div class="text-[11px] text-slate-400">تاريخ الحفظ: ${dateStr}</div>
+              <div class="flex items-center gap-2">
+                ${previewBtn}
+                ${downloadBtn}
+                ${deleteBtn}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function render() {
+        const countWord = filesData.filter((f) => f.category === 'ملف وورد').length;
+        const countExcel = filesData.filter((f) => f.category === 'ملف اكسل').length;
+        const countImage = filesData.filter((f) => f.category === 'صورة').length;
+
+        document.getElementById('total-count').textContent = filesData.length;
+        document.getElementById('total-count-mobile').textContent = filesData.length;
+        document.getElementById('tab-count-all').textContent = `(${filesData.length})`;
+        document.getElementById('tab-count-word').textContent = `(${countWord})`;
+        document.getElementById('tab-count-excel').textContent = `(${countExcel})`;
+        document.getElementById('tab-count-image').textContent = `(${countImage})`;
+
+        const q = currentSearch.trim().toLowerCase();
+        const filtered = q
+          ? filesData.filter(
+              (f) =>
+                (f.title && f.title.toLowerCase().includes(q)) ||
+                (f.originalName && f.originalName.toLowerCase().includes(q))
+            )
+          : filesData;
+
+        const wFiles = filtered.filter((f) => f.category === 'ملف وورد');
+        const xFiles = filtered.filter((f) => f.category === 'ملف اكسل');
+        const iFiles = filtered.filter((f) => f.category === 'صورة');
+
+        document.getElementById('badge-word').textContent = `${wFiles.length} ملف`;
+        document.getElementById('badge-excel').textContent = `${xFiles.length} ملف`;
+        document.getElementById('badge-image').textContent = `${iFiles.length} صورة`;
+
+        gridWord.innerHTML = wFiles.length ? wFiles.map(buildCard).join('') : emptyState('ملفات وورد');
+        gridExcel.innerHTML = xFiles.length ? xFiles.map(buildCard).join('') : emptyState('ملفات اكسل');
+        gridImage.innerHTML = iFiles.length ? iFiles.map(buildCard).join('') : emptyState('صور');
+
+        sectionWord.classList.toggle('hidden', currentFilter !== 'الكل' && currentFilter !== 'ملف وورد');
+        sectionExcel.classList.toggle('hidden', currentFilter !== 'الكل' && currentFilter !== 'ملف اكسل');
+        sectionImage.classList.toggle('hidden', currentFilter !== 'الكل' && currentFilter !== 'صورة');
+      }
+
+      // =========================================================================
+      // 8. إضافة ملف جديد (للمسؤول فقط)
+      // =========================================================================
+      uploadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdminMode) {
+          showToast('لا تملك صلاحية النشر. يرجى الدخول بوضع المسؤول أولاً.', 'error');
+          return;
+        }
+        const file = fileInput.files[0];
+        if (!file) {
+          showToast('يرجى اختيار ملف أولاً.', 'error');
+          return;
+        }
+
+        const category = fileCategory.value;
+        const title = fileTitle.value.trim() || file.name;
+        const dateStr = new Date().toLocaleDateString('ar-IQ', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        });
+
+        saveBtn.disabled = true;
+        saveBtnText.textContent = 'جاري الحفظ...';
+
+        const readAsDataUrl = (f) =>
+          new Promise((res) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => res(ev.target.result);
+            reader.onerror = () => res(null);
+            reader.readAsDataURL(f);
+          });
+
+        try {
+          let dataUrl = null;
+          if (!isCloudMode || file.size <= MAX_CLOUD_BYTES) {
+            dataUrl = await readAsDataUrl(file);
+          }
+
+          const entry = {
+            id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            title,
+            category,
+            originalName: file.name,
+            size: file.size,
+            date: dateStr,
+            createdAt: Date.now(),
+            dataUrl,
+          };
+
+          if (isCloudMode && firestoreCtx) {
+            const { id, ...cloudDoc } = entry;
+            await firestoreCtx.addDoc(firestoreCtx.colRef, cloudDoc);
+            showToast(`تم حفظ "${title}" ومزامنته سحابياً بنجاح.`);
+            if (file.size > MAX_CLOUD_BYTES) {
+              showToast('ملاحظة: حجم الملف أكبر من 700 كيلوبايت، تم حفظ بياناته فقط سحابياً.', 'info');
+            }
+          } else {
+            await saveLocalFile(entry);
+            filesData.unshift(entry);
+            render();
+            showToast(`تم حفظ "${title}" على جهازك بنجاح.`);
+          }
+
+          uploadForm.reset();
+          fileCategory.value = category;
+          syncFileAccept();
+        } catch (err) {
+          console.error(err);
+          showToast('حدث خطأ أثناء حفظ الملف، يرجى المحاولة مرة أخرى.', 'error');
+        } finally {
+          saveBtn.disabled = false;
+          saveBtnText.textContent = 'حفظ الملف';
+        }
+      });
+
+      // =========================================================================
+      // 9. حذف ومعاينة الملفات
+      // =========================================================================
+      window._deleteFile = async (id) => {
+        if (!isAdminMode) {
+          showToast('لا تملك صلاحية الحذف.', 'error');
+          return;
+        }
+        try {
+          if (isCloudMode && firestoreCtx) {
+            await firestoreCtx.deleteDoc(firestoreCtx.doc(firestoreCtx.db, 'fallujah_archive_files', id));
+            showToast('تم حذف الملف من السحابة.');
+          } else {
+            await deleteLocalFile(id);
+            filesData = filesData.filter((f) => f.id !== id);
+            render();
+            showToast('تم حذف الملف بنجاح.');
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('تعذر حذف الملف.', 'error');
+        }
+      };
+
+      window._previewImage = (id) => {
+        const file = filesData.find((f) => f.id === id);
+        if (!file || !file.dataUrl) return;
+        modalImageTitle.textContent = file.title;
+        modalImageSrc.src = file.dataUrl;
+        modalImageMeta.textContent = `${file.originalName} • ${formatBytes(file.size)} • ${file.date}`;
+        modalDownloadBtn.href = file.dataUrl;
+        modalDownloadBtn.download = file.originalName;
+        imageModal.classList.remove('hidden');
+        imageModal.classList.add('flex');
+      };
+
+      function closeImageModal() {
+        imageModal.classList.add('hidden');
+        imageModal.classList.remove('flex');
+        modalImageSrc.src = '';
+      }
+      closeImageModalBtn.addEventListener('click', closeImageModal);
+      imageModal.addEventListener('click', (e) => {
+        if (e.target === imageModal) closeImageModal();
+      });
+
+      // =========================================================================
+      // 10. التصفية والبحث المباشر
+      // =========================================================================
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          filterButtons.forEach((b) => {
+            b.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer';
+          });
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-anbarBlue-700 text-white shadow-sm transition cursor-pointer';
+          render();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        render();
+      });
+
+      // =========================================================================
+      // 11. نافذة إعدادات المزامنة السحابية (Firebase)
+      // =========================================================================
+      function showCloudMsg(text, isError = false) {
+        cloudModalMsg.textContent = text;
+        cloudModalMsg.className = isError
+          ? 'text-xs font-semibold rounded-xl p-2.5 bg-red-50 text-red-700 border border-red-200'
+          : 'text-xs font-semibold rounded-xl p-2.5 bg-emerald-50 text-emerald-700 border border-emerald-200';
+      }
+
+      openCloudBtn.addEventListener('click', () => {
+        cloudModalMsg.className = 'hidden';
+        try {
+          const saved = localStorage.getItem(FB_CONFIG_STORAGE_KEY);
+          if (saved) fbConfigInput.value = saved;
+        } catch (e) {}
+        cloudModal.classList.remove('hidden');
+        cloudModal.classList.add('flex');
+      });
+
+      closeCloudBtn.addEventListener('click', () => {
+        cloudModal.classList.add('hidden');
+        cloudModal.classList.remove('flex');
+      });
+
+      cloudModal.addEventListener('click', (e) => {
+        if (e.target === cloudModal) {
+          cloudModal.classList.add('hidden');
+          cloudModal.classList.remove('flex');
+        }
+      });
+
+      saveCloudBtn.addEventListener('click', async () => {
+        const raw = fbConfigInput.value.trim();
+        if (!raw) {
+          showCloudMsg('يرجى لصق كود إعدادات Firebase بصيغة JSON أولاً.', true);
+          return;
+        }
+        let parsed = null;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (e) {
+          showCloudMsg('تنسيق JSON غير صحيح. تأكد من وضع علامات التنصيص المزدوجة " حول المفاتيح.', true);
+          return;
+        }
+        if (!parsed.apiKey || !parsed.projectId) {
+          showCloudMsg('الإعدادات ناقصة: يجب أن تحتوي على apiKey و projectId على الأقل.', true);
+          return;
+        }
+        saveCloudBtn.disabled = true;
+        saveCloudBtn.textContent = 'جاري الاتصال...';
+        const ok = await connectToFirebase(parsed);
+        saveCloudBtn.disabled = false;
+        saveCloudBtn.textContent = 'تفعيل والاتصال بالسحابة';
+        if (ok) {
+          try {
+            localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(parsed, null, 2));
+          } catch (e) {}
+          showCloudMsg('تم الاتصال بسحابة Firebase بنجاح! الملفات الآن متزامنة.');
+          showToast('تم تفعيل المزامنة السحابية عبر Firebase بنجاح.');
+        } else {
+          showCloudMsg('تعذر الاتصال بـ Firebase. تحقق من البيانات أو من اتصال الإنترنت.', true);
+        }
+      });
+
+      disableCloudBtn.addEventListener('click', async () => {
+        try {
+          localStorage.removeItem(FB_CONFIG_STORAGE_KEY);
+        } catch (e) {}
+        fbConfigInput.value = '';
+        await switchToLocalMode();
+        showCloudMsg('تم التبديل للوضع المحلي بنجاح.');
+        showToast('تم العودة لوضع الحفظ المحلي.');
+      });
+
+      // =========================================================================
+      // 12. التشغيل الفوري عند فتح الصفحة (بدون أي شاشة تحميل)
+      // =========================================================================
+      async function init() {
+        // البدء بوضع الزائر دائماً وعرض الواجهة فوراً
+        isAdminMode = false;
+        applyAdminUI();
+
+        // فتح قاعدة البيانات المحلية السريعة
+        idb = await openLocalDB();
+        filesData = await loadLocalFiles();
+        render();
+
+        // فحص إذا كان المستخدم قد أدخل إعدادات Firebase مسبقاً
+        let fbConfig = window.DEFAULT_FIREBASE_CONFIG || null;
+        if (!fbConfig) {
+          try {
+            const saved = localStorage.getItem(FB_CONFIG_STORAGE_KEY);
+            if (saved) fbConfig = JSON.parse(saved);
+          } catch (e) {}
+        }
+
+        if (fbConfig && fbConfig.apiKey && fbConfig.projectId) {
+          await connectToFirebase(fbConfig);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
